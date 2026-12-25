@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 // 1. Scene, Camera, Renderer
 const scene = new THREE.Scene();
-// No scene.background: the canvas is transparent so the background video shows through
+// No scene.background: the canvas is transparent so the page background shows through
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.z = 20;
@@ -251,6 +251,7 @@ const faq = [
   { k: ['study', 'university', 'education', 'degree', 'cgpa', 'gpa', 'college', 'school', 'semester', 'ned', 'matric', 'intermediate', 'marks'], a: 'Saad is a fourth-year BS Computer Science (Gaming & Animation) student at NED University of Engineering & Technology, Karachi (2023 to present), with a CGPA of 3.48 up to 6th semester. He transferred from Electronics Engineering (CGPA 3.73). Intermediate: Govt. Delhi College (80.0% in Part 2). Matriculation: Education Trust Nasra School (92.3%).' },
   { k: ['experience', 'intern', 'internship', 'job', 'studio', 'storm', 'career'], a: 'Saad was a Game Development Intern at Game Storm Studios in Summer 2026 (2 months). He built a complete 2D game from scratch using a reference game, designing and implementing 6 to 7 levels, and handled core mechanics, asset integration and level progression.' },
   { k: ['certificate', 'certification', 'course', 'cega', 'training'], a: 'From CEGA (Center for Excellence in Gaming & Animation): Unreal Engine Game Development (Blueprint scripting, C++ integration, 3D environment design), Game Pre-Production & Design (GDD, storyboarding, project pipelines) and Post Production (video editing and Adobe After Effects).' },
+  { k: ['cv', 'resume', 'download'], a: "You can download Saad's CV with the Download CV button in the Home or Contact section." },
   { k: ['contact', 'email', 'reach', 'phone', 'number', 'call', 'linkedin', 'instagram', 'insta', 'social', 'message'], a: `Email: saadazeem9689@gmail.com. Phone: 0317-2709689. LinkedIn: linkedin.com/in/syed-saad-azeem-912416363. Instagram: ${INSTA_URL}. You can also use the contact form on this page.` },
   { k: ['live', 'location', 'city', 'karachi', 'based', 'reside', 'address', 'where is he', 'from where'], a: 'Saad is based in North Karachi, Pakistan.' },
   { k: ['age', 'old', 'born'], a: 'Saad is 21 years old.' },
@@ -399,3 +400,16 @@ if (sign && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
   document.addEventListener('pointerleave', () => { sign.style.transform = ''; });
 }
+
+// ==========================================
+// CV download buttons: change CV_URL in ONE place
+// ==========================================
+// Option 1: file in the public folder (replace the file, redeploy)
+// Option 2: Google Drive direct link (replace the file in Drive, no redeploy):
+//   'https://drive.google.com/uc?export=download&id=YOUR_FILE_ID'
+const CV_URL = '/Syed_Saad_Azeem_CV.pdf';
+document.querySelectorAll('[data-cv]').forEach((a) => {
+  a.href = CV_URL;
+  if (CV_URL.startsWith('/')) a.setAttribute('download', 'Syed_Saad_Azeem_CV.pdf');
+  else { a.target = '_blank'; a.rel = 'noopener'; }
+});
