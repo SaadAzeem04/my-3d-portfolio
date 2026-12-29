@@ -413,3 +413,51 @@ document.querySelectorAll('[data-cv]').forEach((a) => {
   if (CV_URL.startsWith('/')) a.setAttribute('download', 'Syed_Saad_Azeem_CV.pdf');
   else { a.target = '_blank'; a.rel = 'noopener'; }
 });
+
+// ==========================================
+// Project demos: play inside the website
+// ==========================================
+// Put your Canva link here ONCE. Use the long link (canva.com/design/.../view),
+// not the short canva.link: short links cannot be shown inside a page.
+const GAMES_DEMO_URL = 'https://canva.link/m6juiw7kf04i1f6';
+document.querySelectorAll('[data-demo="games"]').forEach((a) => { a.href = GAMES_DEMO_URL; });
+
+const demoModal = document.getElementById('video-modal');
+const demoBody = document.getElementById('vm-content');
+const demoOpen = document.getElementById('vm-open');
+
+// Turns a link into something that can play inside the page, or null (then it opens in a new tab)
+function toPlayer(url) {
+  try {
+    const u = new URL(url, location.href);
+    if (u.origin === location.origin && /\.(mp4|webm)$/i.test(u.pathname)) return { type: 'video', src: u.pathname };
+    if (u.hostname.endsWith('canva.com') && u.pathname.startsWith('/design/'))
+      return { type: 'frame', src: u.origin + u.pathname + '?embed' };
+    if (u.hostname.endsWith('youtube.com') && u.searchParams.get('v'))
+      return { type: 'frame', src: 'https://www.youtube.com/embed/' + u.searchParams.get('v') };
+    if (u.hostname === 'youtu.be')
+      return { type: 'frame', src: 'https://www.youtube.com/embed' + u.pathname };
+  } catch (e) {}
+  return null;
+}
+
+function closeDemo() { demoModal.classList.add('hidden'); demoBody.replaceChildren(); }
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.demo-btn, [data-demo]');
+  if (!a) return;
+  const p = toPlayer(a.href);
+  if (!p) return;                       // not embeddable: normal link in a new tab
+  e.preventDefault();
+  const el = document.createElement(p.type === 'video' ? 'video' : 'iframe');
+  el.src = p.src;
+  if (p.type === 'video') { el.controls = true; el.autoplay = true; el.playsInline = true; }
+  else { el.allow = 'autoplay; fullscreen'; el.allowFullscreen = true; }
+  demoBody.replaceChildren(el);
+  demoOpen.href = a.href;
+  demoModal.classList.remove('hidden');
+  document.getElementById('vm-close').focus();
+});
+document.getElementById('vm-close').addEventListener('click', closeDemo);
+demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeDemo(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDemo(); });

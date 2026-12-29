@@ -107,7 +107,7 @@
       <section id="projects">
         <h2>Projects</h2>
         <div class="cta-row" style="margin:-8px 0 28px">
-          <a class="btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch all project demos</a>
+          <a class="btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch all project demos</a>
         </div>
         <div class="project-grid reveal">
           <article class="project">
@@ -115,49 +115,49 @@
             <h3>The Signal Shutdown</h3>
             <p>A 3D story-based game. Survive a police headquarters full of corrupted officers and shut down the siren.</p>
             <div class="role">Story and concept</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Unity / C# · Semester 5</div>
             <h3>Coin Cascade</h3>
             <p>A fast-paced 2D platformer with fluid walking and jumping, and a high-score system built on coin collection and hazard avoidance.</p>
             <div class="role">Solo project</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Unity / C# · Semester 5</div>
             <h3>Furious Seven</h3>
             <p>A 3D game blending open-world and racing. Players complete assigned tasks in each level.</p>
             <div class="role">Main menu UI and one level</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Unreal Engine · Semester 6</div>
             <h3>The Living Jungle</h3>
             <p>A 3D game where you are trapped in a magical jungle: fight enemies, collect items and escape the dungeon.</p>
             <div class="role">Core mechanics</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Pre-production · Semester 6</div>
             <h3>The Kitchen Carnage</h3>
             <p>A 3D animated action-adventure. Chef Blaze fights corrupted food creatures in a living kitchen and restores balance to the Spice Core to stop Lord Moldrak.</p>
             <div class="role">Team lead</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Unity VR · Semester 6</div>
             <h3>Solar System</h3>
             <p>A VR simulator for exploring the solar system, space and spacecraft, with informative details about each planet.</p>
             <div class="role">VR environment design</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Unreal Engine · Semester 7</div>
             <h3>WADA</h3>
             <p>An open-world survival RPG. Save your child in the castle using a bow and arrow, a sword and assassination skills.</p>
             <div class="role">Level and story design</div>
-            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" target="_blank" rel="noopener">Watch demo</a>
+            <a class="demo-btn" href="https://canva.link/m6juiw7kf04i1f6" data-demo="games" target="_blank" rel="noopener">Watch demo</a>
           </article>
           <article class="project">
             <div class="meta">Adobe After Effects · CEGA Post Production final project</div>
@@ -242,6 +242,15 @@
         </div>
       </div>
       <button id="chat-toggle-btn">💬 Chat with AI</button>
+    </div>
+
+    <!-- Demo player (opens inside the website) -->
+    <div id="video-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Project demo">
+      <div class="vm-box">
+        <button id="vm-close" aria-label="Close video">✖</button>
+        <div id="vm-content"></div>
+        <a id="vm-open" target="_blank" rel="noopener">Not loading? Open in a new tab</a>
+      </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>
